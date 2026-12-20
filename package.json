@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "author": "StudyForge",
   "description": "学脉 StudyForge — 智能课件复习与押题工作台",
+  "repository": "https://github.com/haomingtang787-ai/StudyForge",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {

@@ -32,7 +32,7 @@ const DEFAULT_DESKTOP_SETTINGS = {
   autoWatchFolders: true,
   autoSyncUpdatedFiles: false,
   confirmOnCloseWhileBusy: true,
-  updateRepoOrManifestUrl: '',
+  updateRepoOrManifestUrl: 'haomingtang787-ai/StudyForge',
 };
 
 const IGNORED_NAMES = new Set(['.DS_Store', 'Thumbs.db', 'desktop.ini']);
@@ -138,10 +138,14 @@ function readJsonSafe(filePath, fallback = null) {
 
 function readDesktopSettings() {
   const saved = readJsonSafe(SETTINGS_FILE(), {});
-  return {
+  const merged = {
     ...DEFAULT_DESKTOP_SETTINGS,
     ...(saved && typeof saved === 'object' ? saved : {}),
   };
+  if (!String(merged.updateRepoOrManifestUrl || '').trim()) {
+    merged.updateRepoOrManifestUrl = DEFAULT_DESKTOP_SETTINGS.updateRepoOrManifestUrl;
+  }
+  return merged;
 }
 
 async function applyProxySettings(settings) {
@@ -955,7 +959,7 @@ function setupIpcHandlers() {
   });
 
   ipcMain.handle('studyforge:check-updates', async (_event, repoOrUrl) => {
-    const input = String(repoOrUrl || '').trim();
+    const input = String(repoOrUrl || '').trim() || DEFAULT_DESKTOP_SETTINGS.updateRepoOrManifestUrl;
     const currentVersion = getResolvedAppVersion();
     if (!input) {
       return {

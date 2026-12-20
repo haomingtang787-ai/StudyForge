@@ -14,7 +14,7 @@ export const DEFAULT_DESKTOP_SETTINGS: DesktopAppSettings = {
   autoWatchFolders: true,
   autoSyncUpdatedFiles: false,
   confirmOnCloseWhileBusy: true,
-  updateRepoOrManifestUrl: '',
+  updateRepoOrManifestUrl: 'haomingtang787-ai/StudyForge',
 };
 
 let dbPromise: Promise<IDBDatabase> | null = null;
